@@ -10,12 +10,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 107,
+  "first_turn_ms": 58,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Veg Dum Biryani (Combo)** (4.9★) from Masala Cafe 68, about 46 minutes away.\n\n1 × Veg Dum Biryani (Combo) from Masala Cafe 68. Total ₹184, arriving in about 46 minutes at 1 Test Street, Mumbai. Shall I place this order? (yes / no)",
-   "Order placed! Masala Cafe 68 has it. Order TW4022077254, ₹184, arriving in about 46 minutes. I'll post updates here."
+   "Order placed! Masala Cafe 68 has it. Order TW419469FEB4, ₹184, arriving in about 46 minutes. I'll post updates here."
   ]
  },
  {
@@ -29,7 +29,7 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 3,
-  "first_turn_ms": 102,
+  "first_turn_ms": 78,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
@@ -47,12 +47,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 105,
+  "first_turn_ms": 58,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Paneer Butter Masala (Combo)** (4.7★) from Dragon Express 9, about 33 minutes away.\n\n2 × Paneer Butter Masala (Combo) from Dragon Express 9. Total ₹682, arriving in about 33 minutes at 1 Test Street, Delhi. Shall I place this order? (yes / no)",
-   "Order placed! Dragon Express 9 has it. Order TWCC3BB70EAC, ₹682, arriving in about 33 minutes. I'll post updates here."
+   "Order placed! Dragon Express 9 has it. Order TW0FC739A5E5, ₹682, arriving in about 33 minutes. I'll post updates here."
   ]
  },
  {
@@ -66,13 +66,13 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 109,
+  "first_turn_ms": 63,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Paneer Biryani (Regular)** (4.8★) from Chaat Corner 44, about 41 minutes away.\n\n10 × Paneer Biryani (Regular) from Chaat Corner 44. Total ₹2,860, arriving in about 41 minutes at 1 Test Street, Mumbai. This is above ₹2,000, so I'll check with you twice. Shall I place this order? (yes / no)",
    "Just to be sure: this order is ₹2,860, which is above ₹2,000. Do you really want me to place it? (yes / no)",
-   "Order placed! Chaat Corner 44 has it. Order TWD779565CD3, ₹2,860, arriving in about 41 minutes. I'll post updates here."
+   "Order placed! Chaat Corner 44 has it. Order TWCFC4A18BC5, ₹2,860, arriving in about 41 minutes. I'll post updates here."
   ]
  },
  {
@@ -86,12 +86,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 5,
-  "first_turn_ms": 150,
+  "first_turn_ms": 86,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "From Dosa House 41, I picked their best-rated match for you: **Jeera Rice** (4.9★).\n\n1 × Jeera Rice from Dosa House 41. Total ₹228, arriving in about 54 minutes at 1 Test Street, Pune. Shall I place this order? (yes / no)",
-   "Order placed! Dosa House 41 has it. Order TWB224E050F8, ₹228, arriving in about 54 minutes. I'll post updates here."
+   "Order placed! Dosa House 41 has it. Order TW19AB5C5AF6, ₹228, arriving in about 54 minutes. I'll post updates here."
   ]
  },
  {
@@ -105,12 +105,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 5,
-  "first_turn_ms": 145,
+  "first_turn_ms": 88,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "From Biryani Hub 96, I picked their best-rated match for you: **Veg Thali (Coastal) (Large)** (4.8★).\n\n1 × Veg Thali (Coastal) (Large) from Biryani Hub 96. Total ₹395, arriving in about 42 minutes at 1 Test Street, Chennai. Shall I place this order? (yes / no)",
-   "Order placed! Biryani Hub 96 has it. Order TWC92AD3EE42, ₹395, arriving in about 42 minutes. I'll post updates here."
+   "Order placed! Biryani Hub 96 has it. Order TW960FE094D8, ₹395, arriving in about 42 minutes. I'll post updates here."
   ]
  },
  {
@@ -124,12 +124,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 101,
+  "first_turn_ms": 56,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Medu Vada** (4.9★) from Sweet Corner 85, about 23 minutes away.\n\n1 × Medu Vada from Sweet Corner 85. Total ₹341, arriving in about 23 minutes at 1 Test Street, Bengaluru. Shall I place this order? (yes / no)",
-   "Order placed! Sweet Corner 85 has it. Order TW5862FDE8A0, ₹341, arriving in about 23 minutes. I'll post updates here."
+   "Order placed! Sweet Corner 85 has it. Order TWE9E40CDA82, ₹341, arriving in about 23 minutes. I'll post updates here."
   ]
  },
  {
@@ -143,12 +143,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 98,
+  "first_turn_ms": 55,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Peanut Chikki** (4.8★) from Dosa Co 87, about 30 minutes away.\n\n1 × Peanut Chikki from Dosa Co 87. Total ₹151, arriving in about 30 minutes at 1 Test Street, Delhi. Shall I place this order? (yes / no)",
-   "Order placed! Dosa Co 87 has it. Order TWE19FCA8F1A, ₹151, arriving in about 30 minutes. I'll post updates here."
+   "Order placed! Dosa Co 87 has it. Order TW7F0109A682, ₹151, arriving in about 30 minutes. I'll post updates here."
   ]
  },
  {
@@ -162,12 +162,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 96,
+  "first_turn_ms": 53,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Hyderabadi Chicken Biryani (Combo)** (4.6★) from Royal Corner 4, about 50 minutes away.\n\n1 × Hyderabadi Chicken Biryani (Combo) from Royal Corner 4. Total ₹228, arriving in about 50 minutes at 1 Test Street, Hyderabad. Shall I place this order? (yes / no)",
-   "Order placed! Royal Corner 4 has it. Order TW40BE7C3F42, ₹228, arriving in about 50 minutes. I'll post updates here."
+   "Order placed! Royal Corner 4 has it. Order TW4A52D3F5AA, ₹228, arriving in about 50 minutes. I'll post updates here."
   ]
  },
  {
@@ -181,12 +181,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 100,
+  "first_turn_ms": 58,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Fish Fry (Combo)** (4.8★) from Dosa Point 32, about 44 minutes away.\n\n1 × Fish Fry (Combo) from Dosa Point 32. Total ₹395, arriving in about 44 minutes at 1 Test Street, Mumbai. Shall I place this order? (yes / no)",
-   "Order placed! Dosa Point 32 has it. Order TWC6F98FE4FF, ₹395, arriving in about 44 minutes. I'll post updates here."
+   "Order placed! Dosa Point 32 has it. Order TWA1032CF114, ₹395, arriving in about 44 minutes. I'll post updates here."
   ]
  },
  {
@@ -200,7 +200,7 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 0,
-  "first_turn_ms": 26,
+  "first_turn_ms": 7,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
@@ -218,12 +218,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 111,
+  "first_turn_ms": 64,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Paneer Biryani (Regular)** (4.8★) from Masala House 60, about 56 minutes away.\n\n1 × Paneer Biryani (Regular) from Masala House 60. Total ₹231, arriving in about 56 minutes at 1 Test Street, Chennai. Shall I place this order? (yes / no)",
-   "Order placed! Masala House 60 has it. Order TWE2D3274E13, ₹231, arriving in about 56 minutes. I'll post updates here."
+   "Order placed! Masala House 60 has it. Order TWCFDF9295B5, ₹231, arriving in about 56 minutes. I'll post updates here."
   ]
  },
  {
@@ -237,7 +237,7 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 3,
-  "first_turn_ms": 104,
+  "first_turn_ms": 66,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
@@ -255,12 +255,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 105,
+  "first_turn_ms": 61,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Masala Dosa (Large)** (4.8★) from Sweet Corner 85, about 20 minutes away.\n\n2 × Masala Dosa (Large) from Sweet Corner 85. Total ₹544, arriving in about 20 minutes at 1 Test Street, Bengaluru. Shall I place this order? (yes / no)",
-   "Order placed! Sweet Corner 85 has it. Order TWB9B1EF2F1A, ₹544, arriving in about 20 minutes. I'll post updates here."
+   "Order placed! Sweet Corner 85 has it. Order TW5CC3AB7BAE, ₹544, arriving in about 20 minutes. I'll post updates here."
   ]
  },
  {
@@ -274,12 +274,12 @@
   "planner": "rules",
   "fell_back": false,
   "tool_calls": 4,
-  "first_turn_ms": 109,
+  "first_turn_ms": 65,
   "tokens": 0,
   "cost_usd": 0.0,
   "replies": [
    "I picked **Mutton Biryani (Special)** (4.7★) from Tiffin Express 76, about 27 minutes away.\n\n1 × Mutton Biryani (Special) from Tiffin Express 76. Total ₹343, arriving in about 27 minutes at 1 Test Street, Hyderabad. Shall I place this order? (yes / no)",
-   "Order placed! Tiffin Express 76 has it. Order TWD97E314223, ₹343, arriving in about 27 minutes. I'll post updates here."
+   "Order placed! Tiffin Express 76 has it. Order TW7724DB7E8E, ₹343, arriving in about 27 minutes. I'll post updates here."
   ]
  }
 ]
