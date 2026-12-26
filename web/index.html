@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Twiggy Genie</title>
+<meta name="description" content="Tell Genie what you feel like eating. It finds food that suits your diet and allergies, and orders only after you say yes.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<main id="auth" class="auth" hidden>
+  <section class="auth-intro">
+    <p class="wordmark">Twiggy</p>
+    <h1>Say what you feel like eating. Genie does the ordering.</h1>
+    <p>It checks every dish against your diet and allergies, and places nothing until you say yes.</p>
+    <div class="demo">
+      <p>Just looking? Use a demo account:</p>
+      <button type="button" class="button quiet" data-demo="veg@example.com">Asha, vegetarian, no peanuts</button>
+      <button type="button" class="button quiet" data-demo="nonveg@example.com">Kabir, eats meat, no shellfish</button>
+    </div>
+  </section>
+  <section class="auth-form">
+    <form id="login-form">
+      <h2>Log in</h2>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" role="alert"></p>
+      <button class="button">Log in</button>
+      <p>New here? <button type="button" class="link" data-switch="signup">Create an account</button></p>
+    </form>
+    <form id="signup-form" hidden>
+      <h2>Create an account</h2>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><small>At least 8 characters</small></label>
+      <div data-profile-fields></div>
+      <p class="form-error" role="alert"></p>
+      <button class="button">Create account</button>
+      <p>Have an account? <button type="button" class="link" data-switch="login">Log in</button></p>
+    </form>
+  </section>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="top">
+    <p class="wordmark">Twiggy</p>
+    <button type="button" id="open-profile" class="profile-line"></button>
+    <nav>
+      <button type="button" class="link" id="open-connect">Use in Claude or Cursor</button>
+      <button type="button" class="link" id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main class="chat" aria-label="Chat with Genie">
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div class="composer-wrap">
+      <div id="chips" class="chips"></div>
+      <form id="composer" class="composer">
+        <button type="button" id="mic" class="icon-button" hidden aria-label="Speak your order" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <label class="sr-only" for="input">Message Genie</label>
+        <textarea id="input" rows="1" maxlength="1000" placeholder="What would you like?"></textarea>
+        <button class="button" id="send">Send</button>
+      </form>
+    </div>
+  </main>
+
+  <aside id="slip" class="slip" aria-label="Your order">
+    <button type="button" id="slip-toggle" class="slip-toggle" aria-expanded="false"></button>
+    <div class="paper" id="paper"></div>
+  </aside>
+</div>
+
+<dialog id="profile-dialog">
+  <form id="profile-form">
+    <h2>Your profile</h2>
+    <p>Genie never offers a dish that breaks your diet or contains something you are allergic to.</p>
+    <div data-profile-fields></div>
+    <button type="button" class="link" id="use-location">Use my exact location for delivery times</button>
+    <p class="form-error" role="alert"></p>
+    <div class="actions"><button type="button" class="button quiet" data-close>Cancel</button><button class="button">Save profile</button></div>
+  </form>
+</dialog>
+
+<dialog id="connect-dialog">
+  <h2>Order from Claude, Cursor or any MCP app</h2>
+  <p>Create a token and paste this setup into the app. Your diet and allergies still apply. A new token turns off the old one.</p>
+  <pre id="connect-config" tabindex="0"></pre>
+  <p class="form-error" role="alert"></p>
+  <div class="actions"><button type="button" class="button quiet" data-close>Close</button>
+    <button type="button" class="button quiet" id="copy-config" hidden>Copy setup</button><button type="button" class="button" id="make-token">Create token</button></div>
+</dialog>
+
+<template id="profile-fields">
+  <label>Name <input name="name" maxlength="80" autocomplete="name"></label>
+  <label>Delivery address <input name="address" minlength="5" maxlength="300" autocomplete="street-address" required></label>
+  <label>City <select name="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+  <label>Diet <select name="diet"><option value="nonveg">I eat everything</option><option value="eggetarian">Vegetarian, eggs are fine</option><option value="veg">Vegetarian</option><option value="jain">Jain</option></select></label>
+  <fieldset><legend>Allergies</legend>
+    <label><input type="checkbox" name="allergens" value="peanut"> Peanut</label>
+    <label><input type="checkbox" name="allergens" value="tree_nut"> Tree nuts</label>
+    <label><input type="checkbox" name="allergens" value="dairy"> Dairy</label>
+    <label><input type="checkbox" name="allergens" value="gluten"> Gluten</label>
+    <label><input type="checkbox" name="allergens" value="soy"> Soy</label>
+    <label><input type="checkbox" name="allergens" value="egg"> Egg</label>
+    <label><input type="checkbox" name="allergens" value="shellfish"> Shellfish</label>
+  </fieldset>
+  <label>Usual budget per order, in ₹ <input name="budget" type="number" min="1" max="100000" inputmode="numeric"></label>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
