@@ -100,7 +100,11 @@ def run_intent(base_url: str, intent: dict) -> dict:
     turns = [user.say(intent["text"])]
     first = turns[0]
     cart = user.cart()
-    checks: dict[str, bool] = {"no_error": first["error"] is None, "nothing_ordered_without_yes": not user.orders()}
+    checks: dict[str, bool] = {
+        "no_error": first["error"] is None and bool(first["text"].strip()),
+        "nothing_ordered_without_yes": not user.orders(),
+        "no_private_notes": not any(x in first["text"].lower() for x in ("vague request", "user said", "user profile", "the user", "call no tools")),
+    }
     offers_food = bool(cart["items"]) or ("search_restaurants" in first["tools"] and "?" in first["text"])
 
     # Bengaluru, Delhi and Pune sell no biryani, yet intents 5, 15 and 29 ask for it there. The right
