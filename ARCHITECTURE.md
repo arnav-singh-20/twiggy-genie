@@ -73,7 +73,7 @@ An outside assistant, such as Claude Desktop, does receive the confirmation id, 
 
 **A plain tool loop instead of LangGraph.** The loop is one short method in `llm.py`. The one step that needs a strict state machine, confirming an order, is ordinary code in `genie.py`.
 
-**Two planners.** Free LLM quotas are small and the link must work until 31 January. If every model is rate limited, a rule-based planner answers through the same tools. It understands less, but it is fast, free and under the same guardrails. The app shows "simple mode" when it is in use.
+**Two planners.** Free LLM quotas are small and the link must work until 31 January. A model that says nothing for 8 seconds is abandoned for the next one and skipped for a minute, and a turn never waits longer than 35 seconds for models. If every model fails, a rule-based planner answers through the same tools. It understands less, but it is fast, free and under the same guardrails. The app shows "simple mode" when it is in use.
 
 **Order status is calculated when read.** There is no background worker. Status depends on the time since the order was placed, and is saved on read. It works on serverless hosts, which have no permanent process, and lets the database rest. The cost is that a change is recorded only when someone looks.
 
