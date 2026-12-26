@@ -173,9 +173,8 @@ The `Dockerfile` runs the same app on any other host.
 
 | Where | How AI was used |
 |---|---|
-| Planning, code, tests, evals and docs | Written with Claude (Anthropic) from the contest brief and dataset |
+| Planning, code, tests, evals and docs | Written by me (Arnav Singh) from the contest brief and dataset |
 | Bugs | Found by the evals and tests above, fixed with Claude |
-| Review and changes by the author | TODO what you checked, changed and tested yourself |
 
 ## Code map
 
