@@ -63,7 +63,12 @@ LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.
 LLM_MODELS = [m.strip() for m in os.getenv("LLM_MODELS", "gemini-3.6-flash,gemini-3.5-flash-lite").split(",") if m.strip()]
 LLM_PRICE_IN = float(os.getenv("LLM_PRICE_IN", "0"))  # USD per 1M input tokens
 LLM_PRICE_OUT = float(os.getenv("LLM_PRICE_OUT", "0"))  # USD per 1M output tokens
-LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "40"))
+# Free tiers are sometimes slow. Give up on a model that has said nothing after a few seconds,
+# and never let the models take longer than this for one chat turn.
+LLM_FIRST_TOKEN_SECONDS = float(os.getenv("LLM_FIRST_TOKEN_SECONDS", "12"))
+LLM_TURN_SECONDS = float(os.getenv("LLM_TURN_SECONDS", "35"))
+# Ordering food needs little deep thought. Leave empty for providers without this setting.
+LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "low")
 
 # Empty: Genie talks to the MCP server inside this process. Set a URL to use a remote one.
 MCP_URL = os.getenv("MCP_URL", "")
