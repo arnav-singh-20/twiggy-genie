@@ -121,6 +121,7 @@ async def _turn(user_id: int, mcp_token: str, message: str, session_id: str | No
                 "tokens_in": planner.tokens_in if planner else 0,
                 "tokens_out": planner.tokens_out if planner else 0,
                 "cost_usd": planner.cost_usd if planner else 0,
+                "model_calls": getattr(planner, "model_calls", []),
             }
         )
 
@@ -132,16 +133,25 @@ async def _plan(box: Toolbox, ctx: dict, state: dict, history: list, message: st
             return await planner.run(box, _context(ctx, state), history[-HISTORY_LIMIT:], message, emit), planner
         except LLMUnavailable as err:
             log.warning("LLM unavailable (%s)", err)
-            if box.changed_state:  # do not redo half-finished work with a different planner
-                box.preview = None
-                text = 'I lost my connection halfway. Your cart is saved. Say "checkout" to see it, or tell me again.'
-                emit({"type": "token", "text": text})
-                return text, planner
+            if box.changed_state:
+                return await _finish_without_llm(box, emit), planner
             emit({"type": "notice", "text": "The AI model is busy, so I'm using simple mode."})
     planner = RulesPlanner()
     text = await planner.run(box, state, ctx["profile"], ctx["usual"], message)
     emit({"type": "token", "text": text})
     return text, planner
+
+
+async def _finish_without_llm(box: Toolbox, emit) -> str:
+    """The model stopped after changing the cart. Keep its work and show the preview ourselves."""
+    text = "The AI model went quiet, but your cart is saved."
+    if not box.preview:
+        try:
+            await box.call("preview_order")
+        except ToolFailure:
+            text += " What would you like to eat?"
+    emit({"type": "token", "text": text})
+    return text
 
 
 def _context(ctx: dict, state: dict) -> str:
