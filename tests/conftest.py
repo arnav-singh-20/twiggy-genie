@@ -58,7 +58,15 @@ def llm_server(tmp_path_factory):
     fake_port, port = _free_port(), _free_port()
     fake = _start("tests.fake_llm:app", fake_port, {})
     process = _start(
-        "app.main:app", port, _env(tmp_path_factory, LLM_API_KEY="fake", LLM_MODELS="fake-a,fake-b", LLM_BASE_URL=f"http://127.0.0.1:{fake_port}/v1")
+        "app.main:app",
+        port,
+        _env(
+            tmp_path_factory,
+            LLM_API_KEY="fake",
+            LLM_FIRST_TOKEN_SECONDS="1",
+            LLM_MODELS="fake-a,fake-b",
+            LLM_BASE_URL=f"http://127.0.0.1:{fake_port}/v1",
+        ),
     )
     yield f"http://127.0.0.1:{port}"
     process.kill()

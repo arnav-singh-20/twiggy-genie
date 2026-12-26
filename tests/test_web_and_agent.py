@@ -95,7 +95,7 @@ def test_llm_orders_only_after_yes(llm_server):
     user = Shopper(llm_server, {**VEG, "allergens": []})
     turn = user.say("good order")
     assert turn["tools"] == ["search_restaurants", "add_to_cart", "preview_order"] and turn["preview"]
-    assert turn["done"]["planner"] == "fake-a" and turn["done"]["tokens_in"] == 400
+    assert turn["done"]["planner"] == "fake-a" and turn["done"]["tokens_in"] == 300  # no extra call after the preview
     assert not user.orders()
     user.say("yes")
     assert len(user.orders()) == 1
@@ -119,3 +119,18 @@ def test_llm_failover_then_rules(llm_server):
     turn = user.say("quota gone, get me a masala dosa")  # every model is rate limited
     assert turn["notice"] and turn["done"]["planner"] == "rules" and turn["preview"]
     assert all("Masala Dosa" in DISHES[i["dish_id"]]["name"] for i in turn["preview"]["cart"]["items"])
+
+
+def test_cart_survives_when_the_llm_stops_halfway(llm_server):
+    user = Shopper(llm_server, {**VEG, "allergens": []})
+    turn = user.say("dies halfway")
+    assert turn["preview"]["cart"]["items"][0]["dish_id"] == "D0001"  # code finished the job
+    user.say("yes")
+    assert len(user.orders()) == 1
+
+
+def test_a_hanging_llm_is_abandoned_quickly(llm_server):
+    user = Shopper(llm_server, {**VEG, "allergens": []})
+    turn = user.say("hang on, masala dosa please")
+    assert turn["preview"] and turn["done"]["planner"] == "rules" and turn["done"]["latency_ms"] < 5000
+    assert user.say("masala dosa")["done"]["latency_ms"] < 1000  # both models are resting now

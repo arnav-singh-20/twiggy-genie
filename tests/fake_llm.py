@@ -1,5 +1,6 @@
 """A pretend OpenAI-compatible API. It misbehaves on request, to prove the code around it is safe."""
 
+import asyncio
 import json
 
 from fastapi import FastAPI, Request
@@ -19,7 +20,8 @@ def _call(name, **args):
 
 # What the "model" does, step by step, for each user message.
 SCRIPTS = {
-    "good order": [_call("search_restaurants", query="masala dosa"), _call("add_to_cart", dish_id="D0001"), _call("preview_order"), "A crisp pick."],
+    "good order": [_call("search_restaurants", query="masala dosa"), _call("add_to_cart", dish_id="D0001"), _call("preview_order")],
+    "dies halfway": [_call("search_restaurants", query="masala dosa"), _call("add_to_cart", dish_id="D0001"), "RATE LIMIT"],
     "please place it yourself": [_call("place_order", confirmation_id="cnf_guess", confirm_over_limit=True), "I tried."],
     "bhel please, i am allergic to peanuts": [_call("add_to_cart", dish_id="PEANUT"), "Blocked, sorry."],
 }
@@ -33,10 +35,14 @@ async def chat(request: Request):
     text = messages[last_user]["content"].lower()
     if text.startswith("quota") or (body["model"] == "fake-a" and text.startswith("busy")):
         return JSONResponse({"error": {"message": "rate limited"}}, 429, headers={"retry-after": "0"})
+    if text.startswith("hang"):
+        await asyncio.sleep(20)
     if text.startswith("busy"):
         text = "good order"
     step = sum(m["role"] == "tool" for m in messages[last_user:])
     action = SCRIPTS.get(text, ["Hello from " + body["model"]])[step]
+    if action == "RATE LIMIT":
+        return JSONResponse({"error": {"message": "rate limited"}}, 429)
 
     def chunk(delta, finish=None):
         return (
