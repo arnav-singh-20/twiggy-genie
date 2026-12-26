@@ -60,12 +60,12 @@ ENFORCE_OPEN_HOURS = os.getenv("ENFORCE_OPEN_HOURS", "false").lower() == "true"
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
 # Comma-separated: if the first model is rate limited, the next one is tried.
-LLM_MODELS = [m.strip() for m in os.getenv("LLM_MODELS", "gemini-3.6-flash,gemini-3.5-flash-lite").split(",") if m.strip()]
+LLM_MODELS = [m.strip() for m in os.getenv("LLM_MODELS", "gemini-3.5-flash-lite,gemini-3.6-flash").split(",") if m.strip()]
 LLM_PRICE_IN = float(os.getenv("LLM_PRICE_IN", "0"))  # USD per 1M input tokens
 LLM_PRICE_OUT = float(os.getenv("LLM_PRICE_OUT", "0"))  # USD per 1M output tokens
 # Free tiers are sometimes slow. Give up on a model that has said nothing after a few seconds,
 # and never let the models take longer than this for one chat turn.
-LLM_FIRST_TOKEN_SECONDS = float(os.getenv("LLM_FIRST_TOKEN_SECONDS", "12"))
+LLM_FIRST_TOKEN_SECONDS = float(os.getenv("LLM_FIRST_TOKEN_SECONDS", "8"))
 LLM_TURN_SECONDS = float(os.getenv("LLM_TURN_SECONDS", "35"))
 # Ordering food needs little deep thought. Leave empty for providers without this setting.
 LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "low")

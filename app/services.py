@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session, joinedload
 from app import geo, guardrails, simulator
 from app.config import CONFIRMATION_TTL_SECONDS, ENFORCE_OPEN_HOURS, HIGH_VALUE_LIMIT, MAX_QUANTITY
 from app.models import CartItem, Confirmation, Dish, Order, Restaurant, User, utcnow
-from app.schemas import CartLine, CartOut, DishOut, MenuOut, OrderOut, PreviewOut, RestaurantOut, SearchOut
+from app.schemas import Alternative, CartLine, CartOut, DishOut, MenuOut, OrderOut, PreviewOut, RestaurantOut, SearchOut
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -177,16 +177,20 @@ def search(
         ranked.append((key(dishes[0]), r, dishes[:4]))
     ranked.sort(key=lambda x: x[0])
 
-    note = ""
-    if not total and blocked:
-        note = f"All {blocked} matching dishes were hidden: " + "; ".join(sorted(reasons)[:3]) + ". Offer a safe alternative."
-    elif not total:
-        note = "Nothing matched. Try fewer filters, or tell the user what you could not find."
+    note, alternatives = "", []
+    if not total:
+        alternatives = _alternatives(db, user, wanted, diet_used, allergens, price_cap)
+        if blocked:
+            note = f"All {blocked} matching dishes were hidden: {'; '.join(sorted(reasons)[:3])}."
+        else:
+            note = "Nothing matched. Tell the user what you could not find."
+        note += " Offer only dishes from alternatives, by name and price." if alternatives else " Try again with fewer filters."
     return SearchOut(
         restaurants=[_restaurant_out(r, user, dishes) for _, r, dishes in ranked[: max(1, min(limit, 20))]],
         total_matching_dishes=total,
         blocked_dishes=blocked,
         blocked_because=sorted(reasons)[:5],
+        alternatives=alternatives,
         filters_used={
             "city": user.city,
             "diet": diet_used,
@@ -198,6 +202,23 @@ def search(
         },
         note=note,
     )
+
+
+def _alternatives(db: Session, user: User, wanted: set[str], diet: str, allergens: list[str], price_cap: int | None) -> list[Alternative]:
+    """Up to three safe dishes from open restaurants, closest to what was asked for. Given with an
+    empty search result, so an assistant has no reason to guess a dish that may not exist."""
+    q = select(Dish).join(Dish.restaurant).options(joinedload(Dish.restaurant))
+    q = q.where(Restaurant.city == user.city, Restaurant.is_open, Restaurant.cuisine != "Desserts")
+    if price_cap is not None:
+        q = q.where(Dish.price <= price_cap)
+    safe = [d for d in db.scalars(q) if is_open_now(d.restaurant) and not guardrails.dish_problems(diet, allergens, d)]
+    safe.sort(key=lambda d: (-len(wanted & set(words(d.name))), -d.rating, d.price))
+    chosen: dict[str, Dish] = {}
+    for d in safe:
+        chosen.setdefault(re.sub(r" \(\w+\)$", "", d.name), d)  # "Masala Dosa (Large)" and "Masala Dosa" count once
+        if len(chosen) == 3:
+            break
+    return [Alternative(dish_id=d.id, name=d.name, price=d.price, restaurant_name=d.restaurant.name) for d in chosen.values()]
 
 
 def get_menu(db: Session, user: User, restaurant_id: str, exclude_allergens: list[str] | None = None, diet: str | None = None) -> MenuOut:

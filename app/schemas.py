@@ -100,11 +100,19 @@ class RestaurantOut(BaseModel):
     matching_dishes: list[DishOut] = []
 
 
+class Alternative(BaseModel):
+    dish_id: str
+    name: str
+    price: int
+    restaurant_name: str
+
+
 class SearchOut(BaseModel):
     restaurants: list[RestaurantOut]
     total_matching_dishes: int
     blocked_dishes: int = Field(description="Matching dishes hidden because of the user's diet or allergens")
     blocked_because: list[str] = []
+    alternatives: list[Alternative] = Field(default=[], description="Real, safe dishes to offer when nothing matched")
     filters_used: dict
     note: str = ""
 
