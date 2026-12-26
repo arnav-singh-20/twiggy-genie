@@ -21,6 +21,7 @@ def _call(name, **args):
 # What the "model" does, step by step, for each user message.
 SCRIPTS = {
     "blank from fake-a": [""],
+    "notes from fake-a": ["Vague request with nothing to search on: ask one short question. What would you like?"],
     "good order": [_call("search_restaurants", query="masala dosa"), _call("add_to_cart", dish_id="D0001"), _call("preview_order")],
     "dies halfway": [_call("search_restaurants", query="masala dosa"), _call("add_to_cart", dish_id="D0001"), "RATE LIMIT"],
     "please place it yourself": [_call("place_order", confirmation_id="cnf_guess", confirm_over_limit=True), "I tried."],
@@ -38,6 +39,8 @@ async def chat(request: Request):
         return JSONResponse({"error": {"message": "rate limited"}}, 429, headers={"retry-after": "0"})
     if text == "blank" and body["model"] == "fake-a":
         text = "blank from fake-a"
+    if text == "notes" and body["model"] == "fake-a":
+        text = "notes from fake-a"
     if text.startswith("hang"):
         await asyncio.sleep(20)
     if text.startswith("busy"):
@@ -64,6 +67,8 @@ async def chat(request: Request):
 
     def stream():
         if isinstance(action, str):
+            thought = {"content": "The secret plan. ", "extra_content": {"google": {"thought": True}}}
+            yield chunk(thought)
             for word in action.split(" "):
                 yield chunk({"content": word + " "})
             yield chunk({}, "stop")

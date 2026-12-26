@@ -126,6 +126,12 @@ def test_a_blank_llm_reply_is_not_shown(llm_server):
     assert "Hello from fake-b" in turn["text"]
 
 
+def test_private_notes_and_thoughts_are_never_shown(llm_server):
+    turn = Shopper(llm_server, VEG).say("notes")
+    assert "Hello from fake-b" in turn["text"]  # fake-a sent its notes, so the next model answered
+    assert "Vague request" not in turn["text"] and "secret plan" not in turn["text"]
+
+
 def test_cart_survives_when_the_llm_stops_halfway(llm_server):
     user = Shopper(llm_server, {**VEG, "allergens": []})
     turn = user.say("dies halfway")
