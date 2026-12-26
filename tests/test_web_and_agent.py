@@ -121,6 +121,11 @@ def test_llm_failover_then_rules(llm_server):
     assert all("Masala Dosa" in DISHES[i["dish_id"]]["name"] for i in turn["preview"]["cart"]["items"])
 
 
+def test_a_blank_llm_reply_is_not_shown(llm_server):
+    turn = Shopper(llm_server, VEG).say("blank")
+    assert "Hello from fake-b" in turn["text"]
+
+
 def test_cart_survives_when_the_llm_stops_halfway(llm_server):
     user = Shopper(llm_server, {**VEG, "allergens": []})
     turn = user.say("dies halfway")

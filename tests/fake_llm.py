@@ -20,6 +20,7 @@ def _call(name, **args):
 
 # What the "model" does, step by step, for each user message.
 SCRIPTS = {
+    "blank from fake-a": [""],
     "good order": [_call("search_restaurants", query="masala dosa"), _call("add_to_cart", dish_id="D0001"), _call("preview_order")],
     "dies halfway": [_call("search_restaurants", query="masala dosa"), _call("add_to_cart", dish_id="D0001"), "RATE LIMIT"],
     "please place it yourself": [_call("place_order", confirmation_id="cnf_guess", confirm_over_limit=True), "I tried."],
@@ -35,6 +36,8 @@ async def chat(request: Request):
     text = messages[last_user]["content"].lower()
     if text.startswith("quota") or (body["model"] == "fake-a" and text.startswith("busy")):
         return JSONResponse({"error": {"message": "rate limited"}}, 429, headers={"retry-after": "0"})
+    if text == "blank" and body["model"] == "fake-a":
+        text = "blank from fake-a"
     if text.startswith("hang"):
         await asyncio.sleep(20)
     if text.startswith("busy"):

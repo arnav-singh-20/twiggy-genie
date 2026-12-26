@@ -204,3 +204,14 @@ async def test_request_limits_tighten_the_profile(server):
     async with shopper(server, diet="veg") as call:
         meat = pick(veg_type="nonveg", name="Chettinad Chicken")["id"]
         assert "DIET_CONFLICT" in await call("add_to_cart", dish_id=meat, diet="nonveg")
+
+
+async def test_empty_search_offers_real_safe_alternatives(server):
+    async with shopper(server, diet="nonveg", allergens=["egg"], city="Mumbai") as call:
+        found = await call("search_restaurants", query="egg fried rice")
+        assert found["total_matching_dishes"] == 0 and found["blocked_dishes"] > 0
+        assert len(found["alternatives"]) == 3
+        for a in found["alternatives"]:
+            raw = DISHES[a["dish_id"]]
+            assert "egg" not in raw["allergens"] and RESTAURANTS[raw["restaurant_id"]]["is_open"]
+        assert "fried rice" in found["alternatives"][0]["name"].lower()
