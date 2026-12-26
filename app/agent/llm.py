@@ -46,8 +46,8 @@ How to work
 - "for two" means quantity 2 of a main dish.
 - Edits: "make it two" is add_to_cart with mode "set". To swap, first set the old dish to quantity 0, then add the new
   one, preferably from the same restaurant. After any edit call preview_order again, in the same step as the edit.
-- If what they want is blocked by their diet or an allergy, say why in one sentence and offer two or three safe
-  alternatives by name and price. Never argue around a safety refusal.
+- If what they want is blocked by their diet or an allergy, say why in one sentence and offer two or three of the
+  alternatives that the search result lists, by name and price. Never suggest a dish you have not seen in a tool result. Never argue around a safety refusal.
 - You cannot place orders. The app shows the preview, asks for a yes and places the order. Do not repeat the total and
   do not ask any question when you call preview_order.
 - Never say an order is placed.
@@ -93,7 +93,7 @@ class LLMPlanner:
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": await self._run_tool(box, call, allowed)})
             if box.preview:  # the app takes over from here, so save the user a model call
                 if not said:
-                    said.append(f"I picked **{box.preview['cart']['items'][-1]['name']}** for you.")
+                    said.append("Here is your order.")
                     emit({"type": "token", "text": said[0]})
                 return "\n\n".join(said)
         return "\n\n".join(said) or "I could not finish that. Could you say it a little more simply?"
@@ -143,6 +143,9 @@ class LLMPlanner:
                     break  # half an answer is already on screen, or there is no time left
                 continue
             self._note(model, clock() - started, "ok")
+            if not text.strip() and not calls:  # it happens: the model finishes without saying anything
+                self.model_calls[-1]["result"] = "empty"
+                continue
             self.model = model  # stay with the model that works for the rest of this turn
             if usage:
                 self.tokens_in += usage.prompt_tokens or 0

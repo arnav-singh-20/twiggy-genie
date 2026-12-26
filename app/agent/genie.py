@@ -160,7 +160,7 @@ def _context(ctx: dict, state: dict) -> str:
     items = "; ".join(f"{i['quantity']} x {i['name']} (id {i['dish_id']}, Rs {i['unit_price']}, spice {i['spice_level']})" for i in cart["items"])
     lines = [
         f"Now: {datetime.now(services.IST):%A %H:%M} in India.",
-        f"User: {p['name'] or 'guest'}, city {p['city']}, diet {p['diet']}, allergies {', '.join(p['allergens']) or 'none'}, "
+        f"User: city {p['city']}, diet {p['diet']}, allergies {', '.join(p['allergens']) or 'none'}, "
         f"usual budget {'Rs ' + str(p['budget']) if p['budget'] else 'not set'}.",
         f"Also avoid in this chat: {', '.join(state['allergens']) or 'nothing extra'}.",
         f"Cart: {items + ' from ' + cart['restaurant_name'] + ' (id ' + cart['restaurant_id'] + ')' if items else 'empty'}.",
